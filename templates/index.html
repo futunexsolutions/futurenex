@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FutureNex Solutions</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #1E1E1E;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+        main {
+            padding-top: 120px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        .logo-text {
+            display: inline-block;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-left: 15px;
+            background: -webkit-linear-gradient(45deg, #F82D98, #5533FF, #00CFDE);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+        .logo-text-small {
+            font-size: 18px;
+        }
+        .nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s ease;
+        }
+        .nav a:hover {
+            color: #00CFDE;
+        }
+        .hero {
+            text-align: center;
+            padding: 300px 20px;
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+        .cta-button {
+            background: linear-gradient(45deg, #F82D98, #5533FF);
+            color: #ffffff;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+        .content-section {
+            padding: 60px 40px;
+        }
+        .content-section h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+        .content-section h3 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 30px;
+            margin-top: 40px;
+            color: #00CFDE;
+        }
+        .info-card {
+            background-color: #1E1E1E;
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .info-card p {
+            text-align: left;
+            line-height: 1.6;
+        }
+        .info-card a {
+            color: #00CFDE;
+            text-decoration: none;
+        }
+        .info-card a:hover {
+            text-decoration: underline;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .single-service-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            max-width: 800px;
+            margin: 0 auto;
+            gap: 30px;
+        }
+        .service-card {
+            background-color: #1E1E1E;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+        .service-card h4 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #00CFDE;
+        }
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #121212;
+            border-top: 1px solid #333;
+        }
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+        }
+        .modal-content {
+            background-color: #1E1E1E;
+            margin: 15% auto;
+            padding: 30px;
+            border: 1px solid #333;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 500px;
+            position: relative;
+        }
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .modal-content h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .modal-content form {
+            display: flex;
+            flex-direction: column;
+        }
+        .modal-content input,
+        .modal-content textarea {
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #555;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        .modal-content input::placeholder,
+        .modal-content textarea::placeholder {
+            color: #aaa;
+        }
+        .modal-content button {
+            background: linear-gradient(45deg, #F82D98, #5533FF);
+            color: #ffffff;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .modal-content button:hover {
+            transform: scale(1.05);
+        }
+        #form-status {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <a href="#home"><img src="/static/images/nlogo.png" alt="FutureNex Solutions Logo" style="height: 60px;"></a>
+            <span class="logo-text">FuturNex<br><span class="logo-text-small">Solutions</span></span>
+        </div>
+        <nav class="nav">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero" style="background-image: url('/static/images/coverphoto.png');">
+            <h1>Innovating for a Smarter Tomorrow</h1>
+            <p>Your partner in next-generation technology and creative solutions.</p>
+            <a href="#services" class="cta-button">Discover Our Services</a>
+        </section>
+
+        <section id="about" class="content-section">
+            <div class="info-card">
+                <h2>About Us</h2>
+                <p>FuturNex Solutions is a student-focused innovation platform dedicated to empowering the next generation of creators, coders, and problem-solvers. We bridge the gap between classroom learning and real-world experience through online training, college-based workshops, and industry-oriented internships.</p>
+                <p>At FuturNex, we provide comprehensive project guidance to help students bring their ideas to life. From selecting the right project topic and designing creative solutions to developing efficient code and deploying real-time implementations, our mentors ensure that every student gains the confidence and skills to execute successful projects. We focus on building problem-solving abilities and fostering innovation through hands-on, outcome-driven projects.</p>
+                <p>Our courses and internships are designed to equip students with practical experience in the latest technologies and industry trends. Learners can explore structured programs in domains such as Artificial Intelligence (AI), Machine Learning (ML), Deep Learning (DL), Web Development (Python, PHP, .NET), Android App Development (Java), and Blockchain Technology. Each program combines interactive learning, real-world applications, and mentor-led guidance to ensure strong conceptual understanding and professional growth.</p>
+                <p>With a focus on creativity, collaboration, and practical learning, we create an environment where every learner can Learn. Build. Innovate.</p>
+                <p>Join FuturNex Solutions — where ideas take shape, skills meet purpose, and innovation begins.</p>
+            </div>
+        </section>
+
+        <section id="services" class="content-section" style="background-color: #1E1E1E;">
+            <h2>Our Services</h2>
+            <div class="single-service-grid">
+                 <div class="service-card">
+                    <h4>End-to-End Project Guidance</h4>
+                    <p>We provide comprehensive, hands-on project guidance to help you bring your ideas to life. Our mentors work with you from concept to deployment, ensuring you gain the confidence and skills to execute successful projects in Web & Android Development, AI/ML, Blockchain, and Cloud Computing. Learn to build, innovate, and solve real-world problems.</p>
+                </div>
+                 <div class="service-card">
+                    <h4>Industry-Oriented Internships</h4>
+                    <p>Bridge the gap between classroom learning and professional experience with our industry-oriented internships. You'll work on live projects, receive one-on-one mentorship, and develop practical skills in high-demand areas like Web & Android Development, AI/ML, Blockchain, and Cloud Computing. Prepare for your career with hands-on, outcome-driven training.</p>
+                </div>
+                <div class="service-card">
+                    <h4>Structured Learning Programs</h4>
+                    <p>Master the latest technologies with our structured learning programs. Our courses are designed to provide a strong conceptual foundation and practical experience through real-world applications. Explore in-depth programs in Web & Android Development, AI/ML, Blockchain, and Cloud technologies, all led by expert mentors.</p>
+                </div>
+                <div class="service-card">
+                    <h4>Interactive & Hands-On Workshops</h4>
+                    <p>Accelerate your learning with our interactive, hands-on workshops. Perfect for individuals and college groups, these sessions focus on practical, outcome-driven learning. We offer custom workshops in any programming language or technology, designed to foster innovation and build critical problem-solving skills in a collaborative environment.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="content-section">
+            <div class="info-card">
+                <h2>Contact Us</h2>
+                <p>We're here to help you innovate and build the future. Get in touch with us to discuss your next project, ask about our services, or explore partnership opportunities.</p>
+                <p><strong>Email:</strong> <a href="#" id="email-popup-link">futunexsolutions@gmail.com</a></p>
+                <p><strong>Phone:</strong> <a href="tel:+918075017036">+91 8075017036</a></p>
+                <p><strong>Whatsapp:</strong> <a href="https://wa.me/918281940635">+91 8281940635</a></p>
+                <p>Follow us on social media for the latest updates and innovations.</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Contact Us</h2>
+            <form id="contactForm">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="text" name="contact_info" placeholder="Phone or Email" required>
+                <textarea name="details" placeholder="What are you looking for?" rows="4" required></textarea>
+                <button type="submit">Send Message</button>
+                <p id="form-status"></p>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 FutureNex Solutions. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('contactModal');
+        const emailLink = document.getElementById('email-popup-link');
+        const closeButton = document.querySelector('.close-button');
+
+        emailLink.addEventListener('click', function(event) {
+            event.preventDefault();
+            modal.style.display = 'block';
+        });
+
+        closeButton.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('form-status');
+
+        contactForm.addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            const name = event.target.name.value;
+            const contactInfo = event.target.contact_info.value;
+            const details = event.target.details.value;
+            const submitButton = contactForm.querySelector('button[type="submit"]');
+
+            formStatus.textContent = 'Sending...';
+            submitButton.disabled = true;
+
+            try {
+                const response = await fetch('/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ name, contact_info: contactInfo, details }),
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    formStatus.textContent = result.message;
+                    contactForm.reset();
+                } else {
+                    formStatus.textContent = result.message || 'An error occurred.';
+                }
+            } catch (error) {
+                formStatus.textContent = 'An unexpected error occurred.';
+            } finally {
+                submitButton.disabled = false;
+                setTimeout(() => {
+                    formStatus.textContent = '';
+                    if(modal.style.display === 'block'){
+                         modal.style.display = 'none';
+                    }
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
